@@ -1,4 +1,16 @@
+<div align="center">
+
 # Splunk SIEM — Windows Security Monitoring & Threat Detection
+
+**SOC Home Lab · Detection Engineering · Security Analytics**
+
+![Splunk: Enterprise](https://img.shields.io/static/v1?label=Splunk&message=Enterprise&color=2563EB&style=flat-square) ![Security: Windows Event Logs](https://img.shields.io/static/v1?label=Security&message=Windows%20Event%20Logs&color=0078D4&style=flat-square) ![Detection: SPL](https://img.shields.io/static/v1?label=Detection&message=SPL&color=0F766E&style=flat-square) ![SOC: Home Lab](https://img.shields.io/static/v1?label=SOC&message=Home%20Lab&color=334155&style=flat-square)
+
+[Key results](#key-results) · [Dashboard](#1-dashboard-development-and-analysis) · [Detection](#2-detection-engineering--potential-brute-force) · [Log ingestion](#3-windows-log-ingestion-and-event-investigation) · [Validation](#6-skills-demonstrated-and-validation)
+
+</div>
+
+---
 
 **SOC home lab | Splunk Enterprise · Windows Security Event Logs · SPL · Dashboard Studio**
 
@@ -177,3 +189,13 @@ index=_internal sourcetype=splunkd_ui_access
 - `01-soc-dashboard.png` through `05-scheduled-alert.png` — selected evidence (four original lab screenshots and one chart detail)
 
 **Author:** Melih Mert Kaya — Mechatronics Engineering graduate developing practical network and cybersecurity skills.
+
+---
+
+<div align="center">
+
+**Melih Mert Kaya** · Network & Cybersecurity Portfolio
+
+[Enterprise Networking](https://github.com/melihmertkaya/enterprise-network-security-lab) · [Packet Analysis](https://github.com/melihmertkaya/Wireshark-Network-Security-Analysis) · [SOC Monitoring](https://github.com/melihmertkaya/Splunk-SIEM-SOC-Monitoring)
+
+</div>
