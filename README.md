@@ -16,7 +16,7 @@
 
 Built a working security monitoring dashboard using real Windows authentication logs from my own workstation. The project covers log ingestion, event investigation, detection rule development, scheduled alert configuration and visualization of suspicious authentication activity.
 
-![Final SOC Security Monitoring dashboard — actual lab output](01-soc-dashboard.png)
+![Final SOC Security Monitoring dashboard — actual lab output](screenshots/01-soc-dashboard.png)
 
 *Final dashboard captured on November 27, 2026. The hostname is redacted; the chart, event table and numerical results are unchanged. The three KPI panels, from top to bottom, represent successful logons, failed logons and potential brute-force detection buckets.*
 
@@ -42,7 +42,7 @@ I created five visualizations in Dashboard Studio, all using the global time-ran
 
 ### Failed login activity — actual time-series chart
 
-![Actual failed login time-series chart from the final dashboard](02-failed-login-activity.png)
+![Actual failed login time-series chart from the final dashboard](screenshots/02-failed-login-activity.png)
 
 *Detail cropped from my final dashboard, not a reconstructed or sample graph.*
 
@@ -53,7 +53,7 @@ index=* source="WinEventLog:Security" EventCode=4625
 
 The chart shows several short bursts of failed authentication activity. The largest observed peak contains six failures at 04:40. Visualizing the events by time makes it easier to identify unusual concentrations and prioritize them for investigation.
 
-The complete SPL queries for all five dashboard panels are in [spl-queries.txt](spl-queries.txt).
+The SPL queries explicitly documented in this README are collected in [spl-queries.txt](queries/spl-queries.txt).
 
 ## 2. Detection engineering — potential brute force
 
@@ -68,7 +68,7 @@ index=* source="WinEventLog:Security" EventCode=4625
 | table _time host failed_attempts alert
 ```
 
-![Actual SPL query and matching detection result](03-detection-result.png)
+![Actual SPL query and matching detection result](screenshots/03-detection-result.png)
 
 | SPL command | Purpose |
 |---|---|
@@ -113,7 +113,7 @@ index=* source="WinEventLog:Security"
 
 ### Investigation of an individual Event ID 4625
 
-![Real Windows 4625 event with account identifiers redacted](04-event-4625-analysis.png)
+![Real Windows 4625 event with account identifiers redacted](screenshots/04-event-4625-analysis.png)
 
 | Evidence | Finding |
 |---|---|
@@ -125,7 +125,7 @@ index=* source="WinEventLog:Security"
 
 The event indicates a failed interactive authentication request involving Chrome. The status code provides more specific context than the generic failure message. The exact cause was not established. **This event is separate from the 04:40 burst** and does not establish the cause or source of that detection.
 
-See [incident-report.md](incident-report.md) for the triage case, evidence, limitations and recommended follow-up checks.
+See [incident-report.md](reports/incident-report.md) for the triage case, evidence, limitations and recommended follow-up checks.
 
 ## 4. Scheduled security alert
 
@@ -149,7 +149,7 @@ index=* source="WinEventLog:Security" EventCode=4625 earliest=-10m@m latest=-5m@
 | Trigger mode | Once per search |
 | Action | Add to Triggered Alerts |
 
-![Actual enabled scheduled alert configuration](05-scheduled-alert.png)
+![Actual enabled scheduled alert configuration](screenshots/05-scheduled-alert.png)
 
 The screenshot confirms that the alert was enabled, scheduled and configured to record triggered results. The precise saved cron and search time bounds are not visible on this details screen. The historical detection was tested successfully, but **automatic scheduled firing was not tested**.
 
@@ -184,9 +184,16 @@ index=_internal sourcetype=splunkd_ui_access
 
 ## Repository files
 
-- [SPL queries](spl-queries.txt) — complete searches used during the lab
-- [SOC incident triage report](incident-report.md) — investigation findings and next steps
-- `01-soc-dashboard.png` through `05-scheduled-alert.png` — selected evidence (four original lab screenshots and one chart detail)
+```text
+README.md
+screenshots/  # five original evidence images
+reports/      # SOC triage report
+queries/      # documented SPL searches
+```
+
+- [SPL queries](queries/spl-queries.txt) — searches extracted from the documented lab; not a complete dashboard source export
+- [SOC incident triage report](reports/incident-report.md) — investigation findings and next steps
+- `screenshots/01-soc-dashboard.png` through `screenshots/05-scheduled-alert.png` — selected evidence (four original lab screenshots and one chart detail)
 
 **Author:** Melih Mert Kaya — Mechatronics Engineering graduate developing practical network and cybersecurity skills.
 

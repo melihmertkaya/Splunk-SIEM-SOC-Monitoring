@@ -20,7 +20,7 @@ On November 27, 2026, a Splunk historical detection identified six failed Window
 | Final dashboard snapshot | 335 successful events, 40 failed events, one qualifying bucket |
 | Scheduled alert | Enabled with result count > 0 and Add to Triggered Alerts; firing not tested |
 
-![Threshold search](03-detection-result.png)
+![Threshold search](../screenshots/03-detection-result.png)
 
 ## Separate event triage
 

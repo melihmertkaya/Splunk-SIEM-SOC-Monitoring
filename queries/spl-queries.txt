@@ -1,0 +1,31 @@
+# SPL searches extracted from the repository README.
+# These are documented searches, not a complete Dashboard Studio source export.
+
+# Failed logon time series
+index=* source="WinEventLog:Security" EventCode=4625
+| timechart span=5m count AS failed_logins
+
+# Historical potential brute-force threshold
+index=* source="WinEventLog:Security" EventCode=4625
+| bin _time span=5m
+| stats count AS failed_attempts by _time host
+| where failed_attempts >= 5
+| eval alert="Potential Brute Force"
+| table _time host failed_attempts alert
+
+# Windows Security log ingestion check
+index=* source="WinEventLog:Security"
+| head 10
+
+# Intended scheduled detection search
+index=* source="WinEventLog:Security" EventCode=4625 earliest=-10m@m latest=-5m@m
+| bin _time span=5m
+| stats count AS failed_attempts by _time host
+| where failed_attempts >= 5
+| eval alert="Potential Brute Force"
+| table _time host failed_attempts alert
+
+# Internal HTTP status analysis
+index=_internal sourcetype=splunkd_ui_access
+| stats count by status
+| sort - count
